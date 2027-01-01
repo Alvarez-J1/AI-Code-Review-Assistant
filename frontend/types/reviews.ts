@@ -5,13 +5,13 @@ export type ReviewInputType = "diff" | "github";
 export type ReviewStatus = "completed" | "failed";
 export type RiskLevel = "low" | "medium" | "high";
 
-export interface ReviewStats {
+export type ReviewStats = Readonly<{
   files_reviewed: number;
   findings: number;
   high_severity: number;
   medium_severity: number;
   low_severity: number;
-}
+}>;
 
 export interface GitHubMetadata {
   owner: string;
