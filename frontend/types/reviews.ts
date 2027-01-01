@@ -41,7 +41,7 @@ export type ReviewFinding = Readonly<{
   source: FindingSource;
 }>;
 
-export interface ReviewResponse {
+export type ReviewResponse = Readonly<{
   review_id: string;
   input_type: ReviewInputType | null;
   github_metadata: GitHubMetadata | null;
@@ -50,7 +50,7 @@ export interface ReviewResponse {
   stats: ReviewStats;
   findings: ReviewFinding[];
   created_at: string;
-}
+}>;
 
 export interface ReviewSessionSummary {
   review_id: string;
