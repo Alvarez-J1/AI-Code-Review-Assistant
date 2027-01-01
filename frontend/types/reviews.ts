@@ -13,7 +13,7 @@ export type ReviewStats = Readonly<{
   low_severity: number;
 }>;
 
-export interface GitHubMetadata {
+export type GitHubMetadata = Readonly<{
   owner: string;
   repo: string;
   pr_number: number;
@@ -26,7 +26,7 @@ export interface GitHubMetadata {
   changed_files: number | null;
   additions: number | null;
   deletions: number | null;
-}
+}>;
 
 export interface ReviewFinding {
   file: string;
