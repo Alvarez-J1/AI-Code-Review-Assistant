@@ -76,13 +76,17 @@ async function errorMessage(response: Response): Promise<string> {
       return "The request was not valid. Check the highlighted input and try again.";
     }
   } catch {
-    return "The request failed. Try again in a moment.";
+    return fallbackErrorMessage(response.status);
   }
 
-  if (response.status === 404) {
+  return fallbackErrorMessage(response.status);
+}
+
+function fallbackErrorMessage(status: number): string {
+  if (status === 404) {
     return "That review could not be found.";
   }
-  if (response.status >= 500) {
+  if (status >= 500) {
     return "The backend could not complete the request. Try again in a moment.";
   }
   return "The request was not valid. Check the input and try again.";

@@ -21,6 +21,15 @@ describe("api client", () => {
     });
   });
 
+  it("keeps the not-found message when an error response is not JSON", async () => {
+    vi.stubGlobal("fetch", vi.fn(async () => new Response("Not found", { status: 404 })));
+
+    await expect(listReviews()).rejects.toMatchObject<Partial<ApiError>>({
+      message: "That review could not be found.",
+      status: 404
+    });
+  });
+
   it("sets the default JSON request header for a request body", async () => {
     const fetchMock = vi.fn(async (...args: Parameters<typeof fetch>) => {
       void args;
