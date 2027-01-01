@@ -70,7 +70,7 @@ export type ReviewSessionSummary = Readonly<{
 }>;
 
 export type ReviewListResponse = Readonly<{
-  items: ReviewSessionSummary[];
+  items: readonly ReviewSessionSummary[];
   limit: number;
   offset: number;
   count: number;
