@@ -57,4 +57,16 @@ describe("FindingsList", () => {
     expect(screen.getByText("Findings")).toBeInTheDocument();
     expect(screen.getByText(/completed without findings/i)).toBeInTheDocument();
   });
+
+  it("restores all findings when filters are reset", async () => {
+    const user = userEvent.setup();
+    render(<FindingsList findings={findings} />);
+
+    await user.selectOptions(screen.getByLabelText("Severity"), "high");
+    expect(screen.getByText("Showing 1 of 2")).toBeInTheDocument();
+
+    await user.click(screen.getByRole("button", { name: "Reset Filters" }));
+    expect(screen.getByText("Showing 2 of 2")).toBeInTheDocument();
+    expect(screen.getByLabelText("Severity")).toHaveValue("all");
+  });
 });
