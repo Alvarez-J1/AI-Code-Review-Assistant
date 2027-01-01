@@ -107,7 +107,7 @@ export function RecentReviewsClient({
         <button
           aria-label="Load more recent reviews"
           aria-busy={isLoadingMore}
-          aria-controls={reviewListId}
+          aria-controls={items.length > 0 || error ? reviewListId : undefined}
           className="w-full rounded-md border border-line bg-white px-4 py-3 text-sm font-semibold text-ink transition hover:border-brand hover:text-brand disabled:cursor-not-allowed disabled:text-muted"
           disabled={isLoadingMore}
           onClick={() => loadPage(offset)}
