@@ -69,9 +69,9 @@ export type ReviewSessionSummary = Readonly<{
   completed_at: string | null;
 }>;
 
-export interface ReviewListResponse {
+export type ReviewListResponse = Readonly<{
   items: ReviewSessionSummary[];
   limit: number;
   offset: number;
   count: number;
-}
+}>;
