@@ -52,7 +52,7 @@ export type ReviewResponse = Readonly<{
   created_at: string;
 }>;
 
-export interface ReviewSessionSummary {
+export type ReviewSessionSummary = Readonly<{
   review_id: string;
   input_type: ReviewInputType;
   status: ReviewStatus;
@@ -67,7 +67,7 @@ export interface ReviewSessionSummary {
   stats: ReviewStats;
   created_at: string;
   completed_at: string | null;
-}
+}>;
 
 export interface ReviewListResponse {
   items: ReviewSessionSummary[];
