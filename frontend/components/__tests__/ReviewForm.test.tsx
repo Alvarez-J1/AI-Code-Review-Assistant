@@ -77,6 +77,23 @@ describe("ReviewForm", () => {
     await waitFor(() => expect(diffTab).toHaveFocus());
   });
 
+  it("moves to the first and last tabs with Home and End", async () => {
+    const user = userEvent.setup();
+    render(<ReviewForm />);
+
+    const diffTab = screen.getByRole("tab", { name: "Paste Diff" });
+    const githubTab = screen.getByRole("tab", { name: "GitHub PR" });
+
+    diffTab.focus();
+    await user.keyboard("{End}");
+    await waitFor(() => expect(githubTab).toHaveFocus());
+    expect(githubTab).toHaveAttribute("aria-selected", "true");
+
+    await user.keyboard("{Home}");
+    await waitFor(() => expect(diffTab).toHaveFocus());
+    expect(diffTab).toHaveAttribute("aria-selected", "true");
+  });
+
   it("renders a safe API error message", async () => {
     const user = userEvent.setup();
     mockedCreateDiffReview.mockRejectedValueOnce(new ApiError("The backend is unavailable.", 0));
