@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import { ApiError, listReviews } from "@/lib/api";
+import { ApiError, createDiffReview, listReviews } from "@/lib/api";
 
 describe("api client", () => {
   afterEach(() => {
@@ -21,7 +21,21 @@ describe("api client", () => {
     });
   });
 
-  it("sets the default JSON request header", async () => {
+  it("sets the default JSON request header for a request body", async () => {
+    const fetchMock = vi.fn(async (...args: Parameters<typeof fetch>) => {
+      void args;
+      return Response.json({ items: [], limit: 20, offset: 0, count: 0 });
+    });
+    vi.stubGlobal("fetch", fetchMock);
+
+    await createDiffReview("diff");
+
+    const headers = fetchMock.mock.calls[0]?.[1]?.headers;
+    expect(headers).toBeInstanceOf(Headers);
+    expect((headers as Headers).get("Content-Type")).toBe("application/json");
+  });
+
+  it("does not send a JSON content type for a GET request", async () => {
     const fetchMock = vi.fn(async (...args: Parameters<typeof fetch>) => {
       void args;
       return Response.json({ items: [], limit: 20, offset: 0, count: 0 });
@@ -32,7 +46,7 @@ describe("api client", () => {
 
     const headers = fetchMock.mock.calls[0]?.[1]?.headers;
     expect(headers).toBeInstanceOf(Headers);
-    expect((headers as Headers).get("Content-Type")).toBe("application/json");
+    expect((headers as Headers).has("Content-Type")).toBe(false);
   });
 
   it("removes repeated trailing slashes from the API base URL", async () => {

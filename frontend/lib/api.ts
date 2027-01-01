@@ -40,7 +40,7 @@ export async function listReviews(limit = 20, offset = 0): Promise<ReviewListRes
 
 async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
   const headers = new Headers(init.headers);
-  if (!headers.has("Content-Type")) {
+  if (init.body != null && !headers.has("Content-Type")) {
     headers.set("Content-Type", "application/json");
   }
 
