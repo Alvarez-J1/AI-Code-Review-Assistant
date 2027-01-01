@@ -48,7 +48,7 @@ export type ReviewResponse = Readonly<{
   risk_level: RiskLevel;
   summary: string;
   stats: ReviewStats;
-  findings: ReviewFinding[];
+  findings: readonly ReviewFinding[];
   created_at: string;
 }>;
 
