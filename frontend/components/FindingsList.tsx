@@ -204,6 +204,7 @@ function FindingCard({ finding, githubUrl }: FindingCardProps) {
             {finding.title}
           </h3>
           <p className="mt-2 break-anywhere font-mono text-sm text-muted">
+            <span className="sr-only">File and line: </span>
             {finding.file}
             {lineLabel(finding)}
           </p>
