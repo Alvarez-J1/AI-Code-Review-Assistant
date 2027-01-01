@@ -28,7 +28,7 @@ export type GitHubMetadata = Readonly<{
   deletions: number | null;
 }>;
 
-export interface ReviewFinding {
+export type ReviewFinding = Readonly<{
   file: string;
   line: number | null;
   end_line: number | null;
@@ -39,7 +39,7 @@ export interface ReviewFinding {
   suggestion: string;
   confidence: number;
   source: FindingSource;
-}
+}>;
 
 export interface ReviewResponse {
   review_id: string;
